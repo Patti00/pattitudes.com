@@ -46,6 +46,17 @@ The four posts that come with the site are samples. Replace or delete them.
 
 The Nunito font is bundled with the site through `@fontsource-variable/nunito`, so pages load no fonts from Google's servers.
 
+## Deploying
+
+The site is published to GitHub Pages by `.github/workflows/deploy.yml` every time something is pushed to `main`. You can also start a deploy by hand from the repository's **Actions** tab.
+
+One-time setup on GitHub:
+
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Under **Custom domain**, enter `pattitudes.com` and save. The `public/CNAME` file keeps it set on every deploy.
+3. At your domain registrar, point the domain at GitHub Pages: `A` records for `pattitudes.com` to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` to `<your-github-username>.github.io`.
+4. Once the domain works, tick **Enforce HTTPS** in **Settings → Pages**.
+
 ## Project layout
 
 ```text
