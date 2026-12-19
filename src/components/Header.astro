@@ -1,0 +1,63 @@
+---
+import { SITE_TITLE } from '../consts';
+
+const path = Astro.url.pathname;
+const links = [
+	{ href: '/posts/', label: 'Posts', current: path.startsWith('/posts/') },
+	{ href: '/#about', label: 'About', current: false },
+	{ href: '#hello', label: 'Say hello', current: false },
+];
+---
+
+<header class="wrap">
+	<a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>{SITE_TITLE}</a>
+	<nav aria-label="Main">
+		{
+			links.map(({ href, label, current }) => (
+				<a href={href} aria-current={current ? 'page' : undefined}>
+					{label}
+				</a>
+			))
+		}
+	</nav>
+</header>
+
+<style>
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 4px 32px;
+		width: 100%;
+		padding-top: 36px;
+	}
+
+	a {
+		text-decoration: none;
+	}
+
+	.brand {
+		font-weight: 900;
+		font-size: 22px;
+		padding: 8px 0;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+		font-weight: 600;
+	}
+
+	nav a {
+		padding: 9px 0;
+	}
+
+	nav a[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-decoration-color: var(--stem);
+		text-underline-offset: 6px;
+	}
+</style>

@@ -1,0 +1,198 @@
+---
+import { render } from 'astro:content';
+import Edge from '../../components/Edge.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, type Post, postUrl } from '../../lib/posts';
+import { horizonAt } from '../../lib/strata';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post, depth) => ({
+		params: { slug: post.id },
+		props: { post, depth, newer: posts[depth - 1], older: posts[depth + 1] },
+	}));
+}
+
+interface Props {
+	post: Post;
+	depth: number;
+	newer?: Post;
+	older?: Post;
+}
+
+const { post, depth, newer, older } = Astro.props;
+const { title, description, pubDate, updatedDate, draft } = post.data;
+const horizon = horizonAt(depth);
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description} type="article">
+	<article>
+		<header style={`background: ${horizon.background}`}>
+			<Edge depth={depth} color={horizon.background} />
+			<div class="narrow head">
+				<p class="meta">
+					<span class="badge" aria-hidden="true">{horizon.letter}</span>
+					<span>
+						<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>, in {horizon.layer}
+						{draft && <strong> · draft</strong>}
+					</span>
+				</p>
+				<h1>{title}</h1>
+				<p class="lede">{description}</p>
+			</div>
+		</header>
+
+		<div class="narrow prose body">
+			<Content />
+			{
+				updatedDate && (
+					<p class="updated">
+						Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+					</p>
+				)
+			}
+		</div>
+	</article>
+
+	{
+		(newer || older) && (
+			<nav class="narrow neighbours" aria-label="More posts">
+				{newer ? (
+					<a href={postUrl(newer)} class="newer">
+						<span class="label">Closer to the surface</span>
+						<span class="name">{newer.data.title}</span>
+					</a>
+				) : (
+					<span />
+				)}
+				{older && (
+					<a href={postUrl(older)} class="older">
+						<span class="label">Deeper down</span>
+						<span class="name">{older.data.title}</span>
+					</a>
+				)}
+			</nav>
+		)
+	}
+</Base>
+
+<style>
+	.narrow {
+		max-width: 768px;
+		margin: 0 auto;
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+
+	header {
+		position: relative;
+		margin-top: 72px;
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding-top: 44px;
+		padding-bottom: 56px;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		margin: 0;
+		font-size: 17px;
+	}
+
+	.badge {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 60px;
+		height: 60px;
+		border-radius: 50%;
+		background: var(--paper);
+		font-weight: 900;
+		font-size: 26px;
+	}
+
+	h1 {
+		margin: 0;
+		font-weight: 900;
+		font-size: clamp(40px, 6vw, 68px);
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+
+	.lede {
+		margin: 0;
+		font-size: 23px;
+		line-height: 1.5;
+		text-wrap: pretty;
+	}
+
+	.body {
+		padding-top: 56px;
+		padding-bottom: 64px;
+	}
+
+	.updated {
+		font-size: 17px;
+		font-style: italic;
+	}
+
+	.neighbours {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+		padding-bottom: 64px;
+	}
+
+	.neighbours a {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 20px 24px;
+		border-radius: 28px;
+		background: var(--deep);
+		text-decoration: none;
+	}
+
+	.neighbours a:hover .name {
+		text-decoration: underline;
+	}
+
+	.older {
+		grid-column: 2;
+		text-align: right;
+	}
+
+	.label {
+		font-size: 16px;
+	}
+
+	.name {
+		font-weight: 800;
+		font-size: 22px;
+		line-height: 1.25;
+	}
+
+	@media (max-width: 600px) {
+		.neighbours {
+			grid-template-columns: 1fr;
+		}
+
+		.older {
+			grid-column: 1;
+			text-align: left;
+		}
+
+		.neighbours > span:empty {
+			display: none;
+		}
+	}
+</style>

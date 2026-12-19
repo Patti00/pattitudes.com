@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/nunito';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+interface Props {
+	/** Page title; the site title is added after it. Leave out on the home page. */
+	title?: string;
+	description?: string;
+	/** "article" for a post, so link previews show it as one. */
+	type?: 'website' | 'article';
+}
+
+const { title, description = SITE_DESCRIPTION, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} – ${SITE_TITLE}` : SITE_TITLE;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
+		<link rel="canonical" href={canonicalURL} />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#BFE5D0" />
+
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content={SITE_TITLE} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title ?? SITE_TITLE} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary" />
+	</head>
+	<body>
+		<a class="skip-link" href="#content">Skip to content</a>
+		<Header />
+		<main id="content">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

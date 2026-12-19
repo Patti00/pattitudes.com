@@ -1,0 +1,36 @@
+---
+// White roots that reach down through the first layers of posts.
+// Hidden on narrow screens, where they would cross the text.
+---
+
+<svg
+	aria-hidden="true"
+	viewBox="0 0 320 780"
+	fill="none"
+	stroke="#FFFFFF"
+	stroke-linecap="round">
+	<path d="M160 0C164 90 150 170 162 260S150 430 164 520 158 640 166 720" stroke-width="13"></path>
+	<path
+		d="M160 60C120 90 84 96 62 140S40 210 22 236M160 110c44 22 70 40 88 84s30 60 44 92M158 210c-34 24-62 50-70 96s-20 62-40 84M160 280c36 26 60 50 66 98s22 66 42 88M157 400c-26 26-44 48-48 88M160 470c24 24 44 44 48 92M163 560c-16 20-30 36-34 66"
+		stroke-width="8"></path>
+	<path
+		d="M84 110c-26 0-46 12-64 30M62 140c10 24 8 44 18 64M214 152c26-4 44 4 62 20M248 194c-12 24-8 46-18 66M92 290c-22-4-42 4-58 18M88 306c14 20 14 36 24 52M222 356c20-6 36 0 52 12M226 378c-12 18-10 34-18 50M112 468c-16-2-30 4-40 14M206 540c16-4 28 0 40 10"
+		stroke-width="5"></path>
+</svg>
+
+<style>
+	svg {
+		position: absolute;
+		left: calc(50% + 160px);
+		top: -24px;
+		width: 320px;
+		height: 780px;
+		pointer-events: none;
+	}
+
+	@media (max-width: 1000px) {
+		svg {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,26 @@
+---
+// The wavy top edge of a soil layer. Its parent must be position: relative.
+import { edgeAt } from '../lib/strata';
+
+interface Props {
+	depth: number;
+	color: string;
+}
+
+const { depth, color } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 1280 30" preserveAspectRatio="none">
+	<path d={edgeAt(depth)} fill={color}></path>
+</svg>
+
+<style>
+	svg {
+		position: absolute;
+		left: 0;
+		top: -29px;
+		display: block;
+		width: 100%;
+		height: 30px;
+	}
+</style>

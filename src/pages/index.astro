@@ -1,0 +1,109 @@
+---
+import Roots from '../components/Roots.astro';
+import Sprout from '../components/Sprout.astro';
+import Stratum from '../components/Stratum.astro';
+import { HOME_POST_COUNT } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+const latest = posts.slice(0, HOME_POST_COUNT);
+const olderCount = posts.length - latest.length;
+---
+
+<Base>
+	<section id="about" class="wrap">
+		<div class="intro">
+			<h1>Hi, dig in.</h1>
+			<p class="lede">
+				This is where I write about long walks, easy meals and the small things I learn along the way.
+			</p>
+			<p class="hint">The newest posts are on top. Older ones sit deeper in the soil.</p>
+		</div>
+		<Sprout />
+	</section>
+
+	<section id="posts" aria-labelledby="posts-heading">
+		<h2 id="posts-heading" class="visually-hidden">Latest posts</h2>
+		{latest.map((post, depth) => <Stratum post={post} depth={depth} />)}
+		{latest.length === 0 && <p class="wrap empty">Nothing has sprouted yet. The first post is on its way.</p>}
+		{
+			olderCount > 0 && (
+				<p class="deeper">
+					<a href="/posts/">
+						Dig deeper: {olderCount} older {olderCount === 1 ? 'post' : 'posts'}
+					</a>
+				</p>
+			)
+		}
+		<Roots />
+	</section>
+</Base>
+
+<style>
+	#about {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 32px 40px;
+		margin-top: 40px;
+	}
+
+	.intro {
+		flex: 1 1 440px;
+		min-width: 0;
+		align-self: center;
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+		padding-bottom: 24px;
+	}
+
+	h1 {
+		margin: 0;
+		font-weight: 900;
+		font-size: clamp(48px, 7.4vw, 92px);
+		line-height: 1;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+
+	.intro p {
+		margin: 0;
+	}
+
+	.lede {
+		font-size: 23px;
+		line-height: 1.5;
+		max-width: 28em;
+		text-wrap: pretty;
+	}
+
+	.hint {
+		font-weight: 800;
+	}
+
+	#posts {
+		position: relative;
+	}
+
+	.empty {
+		padding-top: 24px;
+		padding-bottom: 48px;
+		font-weight: 800;
+	}
+
+	.deeper {
+		margin: 0;
+		padding: 8px 24px 28px;
+		background: var(--deep);
+		text-align: center;
+		font-weight: 800;
+	}
+
+	.deeper a {
+		display: inline-block;
+		padding: 10px 0;
+	}
+</style>

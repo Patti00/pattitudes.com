@@ -1,0 +1,41 @@
+---
+import Stratum from '../../components/Stratum.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="All posts" description="Every post, from the leaf litter down to the bedrock.">
+	<div class="wrap intro">
+		<h1>All posts</h1>
+		<p>From the leaf litter at the top down to the bedrock. {posts.length} {posts.length === 1 ? 'post' : 'posts'} so far.</p>
+	</div>
+	<div class="list">
+		{posts.map((post, depth) => <Stratum post={post} depth={depth} level={2} />)}
+	</div>
+</Base>
+
+<style>
+	.intro {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-top: 40px;
+		padding-bottom: 72px;
+	}
+
+	h1 {
+		margin: 0;
+		font-weight: 900;
+		font-size: clamp(44px, 6vw, 72px);
+		line-height: 1;
+		letter-spacing: -0.025em;
+	}
+
+	.intro p {
+		margin: 0;
+		font-size: 23px;
+		line-height: 1.5;
+	}
+</style>
